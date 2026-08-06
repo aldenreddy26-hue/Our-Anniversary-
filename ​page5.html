@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>The Botanical Garden</title>
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
+    <style>body { margin: 0; overflow: hidden; background: #8ED081; }</style>
+</head>
+<body>
+<script>
+class Garden extends Phaser.Scene {
+    constructor() { super("Garden"); }
+    create() {
+        this.add.graphics().fillGradientStyle(0x8ED6FF, 0x8ED6FF, 0x8ED081, 0x8ED081, 1).fillRect(0, 0, 800, 600);
+        const pond = this.add.ellipse(400, 500, 300, 150, 0x79D6FF).setInteractive();
+        pond.on('pointerdown', (p) => {
+            let r = this.add.circle(p.x, p.y, 10, 0xffffff, 0.5);
+            this.tweens.add({ targets: r, scale: 5, alpha: 0, duration: 800, onComplete: () => r.destroy() });
+        });
+
+        for (let i = 0; i < 15; i++) {
+            let b = this.add.container(Phaser.Math.Between(50, 750), Phaser.Math.Between(100, 400));
+            b.add([this.add.ellipse(-8,0,12,16,0xFF7EB6), this.add.ellipse(8,0,12,16,0xFFB6E5), this.add.rectangle(0,0,2,16,0x333333)]);
+            this.tweens.add({ targets: b, y: '-=20', duration: 1500 + i*100, yoyo: true, repeat: -1 });
+        }
+
+        this.add.text(400, 100, "Happy 6 Months, My Love ❤️", { 
+            fontSize: '48px', color: '#ffffff', stroke: '#ff6ea5', strokeThickness: 8 
+        }).setOrigin(0.5);
+    }
+}
+new Phaser.Game({ type: Phaser.AUTO, width: 800, height: 600, scene: Garden });
+</script>
+</body>
+</html>

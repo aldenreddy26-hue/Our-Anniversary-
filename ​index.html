@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Our Story ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+        body { width:100%; height:100vh; overflow:hidden; font-family:'Baloo 2',sans-serif; background:#8fd9ff; display:flex; justify-content:center; align-items:center; }
+        #sky { position:absolute; top:0; left:0; width:100%; height:100%; background:linear-gradient(180deg, #8fd9ff 0%, #bdefff 35%, #fff5e9 100%); z-index:1; }
+        .sun { position:absolute; top:60px; right:70px; width:120px; height:120px; border-radius:50%; background:#fff4a6; box-shadow: 0 0 40px #fff6b8; animation: sunGlow 5s ease-in-out infinite; }
+        @keyframes sunGlow { 0%, 100% { transform:scale(1); } 50% { transform:scale(1.08); } }
+        .rainbow { position:absolute; bottom:32%; left:50%; transform:translateX(-50%); width:900px; height:450px; border-radius:450px 450px 0 0; background: conic-gradient(from 180deg, #ff8db1, #ffb680, #fff08d, #9df19f, #97d9ff, #b8b1ff, #f2a8ff); mask: radial-gradient(circle at bottom, transparent 58%, black 60%); -webkit-mask: radial-gradient(circle at bottom, transparent 58%, black 60%); opacity:.45; }
+        #meadow { position:absolute; bottom:0; left:0; width:100%; height:42%; background:linear-gradient(180deg, #82da7a, #58bc57, #3b9b45); border-top-left-radius:45%; border-top-right-radius:45%; z-index:2; box-shadow: inset 0 15px 35px rgba(255,255,255,.4); }
+        #kitty { position:absolute; bottom:120px; left:50%; transform:translateX(-50%); width:170px; height:240px; z-index:50; animation:kittyBounce 3s ease-in-out infinite; }
+        .head { position:absolute; top:0; left:50%; transform:translateX(-50%); width:145px; height:130px; background:white; border-radius:48%; box-shadow:0 8px 20px rgba(0,0,0,.12); }
+        .ear { position:absolute; width:42px; height:42px; background:white; transform:rotate(45deg); top:-18px; }
+        .left-ear { left:15px; } .right-ear { right:15px; }
+        .eye { position:absolute; width:10px; height:18px; background:#222; border-radius:20px; top:48px; }
+        .left-eye { left:38px; } .right-eye { right:38px; }
+        .nose { position:absolute; width:14px; height:10px; background:#ffd35d; border-radius:50%; left:50%; top:62px; transform:translateX(-50%); }
+        .body { position:absolute; bottom:0; left:50%; transform:translateX(-50%); width:110px; height:110px; background:white; border-radius:45%; box-shadow:0 8px 18px rgba(0,0,0,.08); }
+        #welcome-card { position:absolute; top:52%; left:50%; transform:translate(-50%,-50%); width:88%; max-width:420px; padding:30px; border-radius:30px; background:rgba(255,255,255,.28); backdrop-filter:blur(18px); border:2px solid rgba(255,255,255,.45); text-align:center; z-index:100; box-shadow: 0 15px 45px rgba(0,0,0,.18); }
+        #beginButton { border:none; padding:18px 40px; border-radius:50px; font-size:1.1rem; font-weight:bold; cursor:pointer; background:linear-gradient(90deg, #ff78b0, #ffb6cf); color:white; box-shadow: 0 10px 30px rgba(255,120,176,.4); transition:.3s; }
+        @keyframes kittyBounce { 0%, 100% { transform:translateX(-50%) translateY(0); } 50% { transform:translateX(-50%) translateY(-10px); } }
+    </style>
+</head>
+<body>
+    <div id="sky"><div class="sun"></div><div class="rainbow"></div></div>
+    <div id="meadow"></div>
+    <div id="kitty">
+        <div class="ear left-ear"></div><div class="ear right-ear"></div>
+        <div class="head"><div class="eye left-eye"></div><div class="eye right-eye"></div><div class="nose"></div></div>
+        <div class="body"></div>
+    </div>
+    <div id="welcome-card">
+        <h1>Happy 6 Months ❤️</h1>
+        <p style="margin-bottom:20px; color:#5f5564;">Welcome to our little adventure. I made this just for you. Every page holds another memory.</p>
+        <button id="beginButton" onclick="location.href='page2.html'">Begin Our Journey 🌸</button>
+    </div>
+</body>
+</html>

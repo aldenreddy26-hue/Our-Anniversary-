@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>The First Day We Met</title>
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
+    <style>body { margin: 0; background: #8ED6FF; overflow: hidden; }</style>
+</head>
+<body>
+    <div id="btn" style="position:fixed; bottom:40px; left:50%; transform:translateX(-50%); z-index:100; display:none;">
+        <button onclick="location.href='page5.html'" style="padding:15px 30px; border-radius:30px; border:none; background:#ff8db5; color:white; font-size:20px; cursor:pointer;">Enter the Garden 🌸</button>
+    </div>
+<script>
+class FirstDay extends Phaser.Scene {
+    constructor() { super("FirstDay"); }
+    create() {
+        let bg = this.add.graphics();
+        bg.fillGradientStyle(0x8ED6FF, 0x8ED6FF, 0xFFEAF4, 0xFFEAF4, 1);
+        bg.fillRect(0, 0, 800, 600);
+        
+        for (let i = 0; i < 7; i++) {
+            let m = this.add.triangle(i * 180, 520, 0, 220, 180, 220, 90, 0, 0xB7C9D8).setOrigin(0,1).setAlpha(0.6);
+        }
+
+        this.add.text(400, 200, "Some days change your entire life\nwithout you even realizing it.", {
+            fontSize: '32px', color: '#ffffff', align: 'center', stroke: '#ff8db5', strokeThickness: 4
+        }).setOrigin(0.5);
+
+        this.time.delayedCall(3000, () => { document.getElementById('btn').style.display = 'block'; });
+    }
+}
+const config = { type: Phaser.AUTO, width: 800, height: 600, scene: FirstDay };
+new Phaser.Game(config);
+</script>
+</body>
+</html>
